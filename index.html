@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ProAutomatio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="description" content="Automatyzacja procesów w firmach: dokumenty od klientów, przepisywanie danych między systemami, obliczenia, raporty i poczta. Bezpłatna rozmowa i diagnoza.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230C6B5B'/%3E%3Cpath d='M6 16h7l4-8 4 16 4-8h2' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+/* Layout: jasna, spokojna kolumna 1120px; hero = teza + „żywy” proces po prawej; dalej sekcje w rytmie problem → proces → przykłady → zaufanie → kontakt */
+:root{
+  --paper:#F5F8F7;      /* tło z lekkim odcieniem zieleni */
+  --surface:#FFFFFF;
+  --ink:#10211D;
+  --muted:#53635F;
+  --line:#D9E2DF;
+  --accent:#0C6B5B;     /* głęboki morski: spokój, rzetelność */
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E2F0EC;
+  --ok:#1E8A56;
+  --ph:#B25E00;         /* znacznik placeholderów */
+  --ph-soft:#FFF1DC;
+  --f-display:"Onest","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"Onest","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0C1513;--surface:#13201D;--ink:#E4EEEB;--muted:#97AAA5;--line:#24342F;
+  --accent:#4CC2A8;--accent-ink:#06231D;--accent-soft:#16302A;--ok:#5BD08F;--ph:#F0A54A;--ph-soft:#33240F;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0C1513;--surface:#13201D;--ink:#E4EEEB;--muted:#97AAA5;--line:#24342F;
+  --accent:#4CC2A8;--accent-ink:#06231D;--accent-soft:#16302A;--ok:#5BD08F;--ph:#F0A54A;--ph-soft:#33240F;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:650}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.ph{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;background:var(--ph-soft);color:var(--ph);border:1px dashed var(--ph);border-radius:6px;padding:1px 7px;vertical-align:middle;line-height:1.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* przyciski */
+.btn{display:inline-flex;align-items:center;gap:.5em;font:600 1rem/1 var(--f-body);padding:15px 22px;border-radius:999px;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 20px -8px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px -10px var(--accent)}
+.btn-primary .arr{transition:transform .2s}
+.btn-primary:hover .arr{transform:translateX(4px)}
+.btn-ghost{color:var(--ink);border-color:var(--line);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--accent)}
+
+/* baner podglądu */
+.draft{background:var(--ph-soft);color:var(--ph);font:500 .8rem/1.4 var(--f-mono);text-align:center;padding-block:8px;border-bottom:1px dashed var(--ph)}
+
+/* nagłówek */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:650;letter-spacing:-.01em}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+.brand-mark svg{width:18px;height:18px}
+.wordmark{font-weight:500;font-size:1.08rem;letter-spacing:-.02em}
+.wordmark b{font-weight:700;color:var(--accent)}
+.brand small{display:block;font:400 .72rem/1.2 var(--f-mono);color:var(--muted);letter-spacing:.02em}
+nav.links{display:flex;gap:22px;margin-left:auto}
+nav.links a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav.links a:hover{color:var(--ink)}
+.top .btn{padding:11px 18px;font-size:.92rem}
+@media (max-width:860px){nav.links{display:none}.top .btn{margin-left:auto}}
+@media (max-width:420px){.brand small{display:none}}
+
+/* hero */
+.hero{padding-block:64px 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-copy{display:grid;gap:22px;min-width:0}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.trust{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.95rem;margin-top:8px}
+.trust b{color:var(--ink);font-weight:600}
+.trust-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 18%,transparent);flex:none}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding-block:40px 56px}}
+
+/* „żywy” proces w hero */
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 30px 60px -40px color-mix(in srgb,var(--ink) 45%,transparent);min-width:0}
+.flow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.flow-head h3{font-size:1rem}
+.flow-head span{font:500 .72rem var(--f-mono);color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:17px;top:26px;bottom:26px;width:2px;background:var(--line)}
+.steps li{position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding-block:13px}
+.node{width:36px;height:36px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;position:relative;z-index:1;transition:border-color .4s,background .4s}
+.node svg{width:16px;height:16px;stroke:var(--muted);transition:stroke .4s}
+.steps .t{font-weight:550;font-size:.97rem;line-height:1.3}
+.steps .t small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.st{font:500 .72rem var(--f-mono);color:var(--muted);white-space:nowrap;transition:color .4s}
+.steps li.done .node{border-color:var(--accent);background:var(--accent-soft)}
+.steps li.done .node svg{stroke:var(--accent)}
+.steps li.done .st{color:var(--ok)}
+.steps li.active .node{border-color:var(--accent);animation:pulse 1.2s ease-out infinite}
+.steps li.active .st{color:var(--accent)}
+.steps li.human .node{border-style:dashed}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.flow-foot{margin-top:10px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.flow-foot svg{flex:none;width:16px;height:16px;margin-top:3px;stroke:var(--accent)}
+@media (max-width:420px){.steps li{grid-template-columns:36px 1fr}.st{grid-column:2}}
+
+/* sekcje */
+section.block{padding-block:88px}
+section.block + section.block{border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:720px}
+@media (max-width:700px){section.block{padding-block:60px}}
+
+/* problemy */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:10px;align-content:start;transition:border-color .25s,transform .25s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-3px)}
+.card .ic{width:40px;height:40px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:6px}
+.card .ic svg{width:20px;height:20px;stroke:var(--accent)}
+.card p{color:var(--muted);font-size:.96rem}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
+
+/* proces */
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s;list-style:none;margin:0;padding:0}
+.process li{position:relative;padding:26px 22px 24px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.process li::before{counter-increment:s;content:"0" counter(s);font:500 .8rem var(--f-mono);color:var(--accent)}
+.process li p{color:var(--muted);font-size:.95rem}
+.tag{justify-self:start;font:500 .72rem var(--f-mono);padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-top:4px}
+.tag.paid{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.process-note{margin-top:28px;display:flex;gap:14px;align-items:center;padding:18px 22px;border-radius:var(--r);background:var(--accent-soft);color:var(--ink)}
+.process-note svg{flex:none;width:22px;height:22px;stroke:var(--accent)}
+@media (min-width:1001px){
+  .process li:not(:last-child)::after{content:"";position:absolute;top:36px;right:-13px;width:10px;height:10px;border-top:2px solid var(--line);border-right:2px solid var(--line);transform:rotate(45deg);z-index:1}
+}
+@media (max-width:1000px){.process{grid-template-columns:repeat(2,1fr)}.process li:last-child{grid-column:1/-1}}
+@media (max-width:560px){.process{grid-template-columns:1fr}}
+
+/* przykłady */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{font:500 .93rem var(--f-body);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .2s}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.case{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch}
+.case[hidden]{display:none!important}
+.side{border-radius:var(--r);padding:26px;display:grid;gap:14px;align-content:start;min-width:0}
+.side.before{background:var(--surface);border:1px solid var(--line)}
+.side.after{background:var(--surface);border:1.5px solid var(--accent);box-shadow:0 24px 50px -36px var(--accent)}
+.side h4{margin:0;font:500 .78rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.side.after h4{color:var(--accent)}
+.side ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.side li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:.97rem}
+.side li svg{width:18px;height:18px;margin-top:4px}
+.before li svg{stroke:var(--muted)}
+.after li svg{stroke:var(--accent)}
+.num-in{width:4.2em;font:600 .95rem var(--f-mono);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;text-align:right;transition:border-color .2s}
+.num-in:hover,.num-in:focus{border-color:var(--accent);outline:none}
+.calc{font:600 .95rem var(--f-mono);color:var(--accent)}
+.metric{margin-top:6px;padding-top:14px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.case .mid{display:grid;place-items:center}
+.case .mid svg{width:28px;height:28px;stroke:var(--accent)}
+.case-ctx{grid-column:1/-1;color:var(--muted);font-size:.95rem;max-width:75ch}
+.case-ctx b{color:var(--ink);font-weight:600}
+@media (max-width:800px){.case{grid-template-columns:1fr}.case .mid svg{transform:rotate(90deg)}}
+
+/* o mnie */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.quote{font-family:var(--f-display);font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:650;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+.quote em{font-style:normal;color:var(--accent)}
+.about-copy{display:grid;gap:18px;color:var(--muted);min-width:0}
+.about-copy p b{color:var(--ink);font-weight:600}
+.facts{display:grid;gap:0;margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts li span:first-child{font:500 .78rem var(--f-mono);color:var(--accent);padding-top:3px}
+.facts li span:last-child{color:var(--ink)}
+.timeline{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.timeline span{font:500 .75rem var(--f-mono);padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:32px}}
+@media (max-width:420px){.facts li{grid-template-columns:1fr;gap:4px}}
+
+/* placeholder liczb i opinii */
+.proof{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:16px}
+.proof > div{border:1.5px dashed var(--ph);border-radius:var(--r);padding:22px;background:var(--ph-soft);display:grid;gap:6px;align-content:start}
+.proof .num{font:650 2rem/1 var(--f-display);color:var(--ph)}
+.proof p{font-size:.9rem;color:var(--muted)}
+@media (max-width:900px){.proof{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.proof{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 22px;transition:border-color .2s}
+.faq details[open]{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.faq summary{cursor:pointer;list-style:none;padding-block:18px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
+.faq details p{padding-bottom:20px;color:var(--muted);max-width:68ch}
+
+/* kontakt */
+.contact{background:var(--ink);color:var(--paper);border-radius:28px;padding:56px clamp(22px,5vw,64px);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 45%,transparent),transparent 70%);pointer-events:none}
+.contact h2{color:var(--paper)}
+.contact p{color:color-mix(in srgb,var(--paper) 72%,var(--ink));margin-top:14px;max-width:52ch}
+.contact-actions{display:grid;gap:14px;position:relative;z-index:1;justify-items:start}
+.contact .btn-primary{background:var(--accent);color:var(--accent-ink)}
+.mail{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 .95rem var(--f-mono);color:var(--paper)}
+.copy{font:500 .78rem var(--f-mono);padding:6px 11px;border-radius:999px;background:transparent;color:var(--paper);border:1px solid color-mix(in srgb,var(--paper) 35%,transparent);cursor:pointer}
+.copy:hover{border-color:var(--paper)}
+.small-note{font-size:.84rem;color:color-mix(in srgb,var(--paper) 60%,var(--ink))}
+@media (max-width:800px){.contact{grid-template-columns:1fr;padding-block:40px}}
+
+footer{padding-block:40px 56px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* animacja wejścia sekcji (tylko tam, gdzie przeglądarka wspiera scroll-driven animations) */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes rise{from{opacity:.25;transform:translateY(22px)}to{opacity:1;transform:none}}
+  }
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Strona główna">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5l3-6 3 12 3-6h2"/></svg>
+      </span>
+      <span><span class="wordmark">Pro<b>Automatio</b></span> <small>Aleksander Duda · automatyzacja procesów</small></span>
+    </a>
+    <nav class="links" aria-label="Sekcje">
+      <a href="#co">Co automatyzuję</a>
+      <a href="#jak">Jak pracuję</a>
+      <a href="#przyklady">Przykłady</a>
+      <a href="#o-mnie">O mnie</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="https://app.zencal.io/o/qa/aleksanderduda/konsultacja-wstepna" target="_blank" rel="noopener">Umów rozmowę</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Automatyzacja procesów dla firm</span>
+        <h1>Powtarzalną pracę przejmuje automat. Twój zespół zajmuje się resztą.</h1>
+        <p class="lead">Zbieranie dokumentów, przepisywanie danych między systemami, obliczenia według stałych reguł, raporty i maile. Zaczynamy od rozmowy o Twoim problemie. Potem buduję prototyp na prawdziwych przykładach, a wdrażam dopiero to, co sprawdzi się w praktyce.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://app.zencal.io/o/qa/aleksanderduda/konsultacja-wstepna" target="_blank" rel="noopener">Umów bezpłatną rozmowę <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#jak">Jak pracuję</a>
+        </div>
+        <div class="trust"><span class="trust-dot" aria-hidden="true"></span><span><b>11 lat</b> budowania automatów, które muszą działać</span></div>
+      </div>
+
+      <div class="flow" aria-label="Przykład: automatyczna obsługa dokumentów od klienta">
+        <div class="flow-head">
+          <h3>Obsługa dokumentów od klienta</h3>
+          <span id="flowClock">przykład</span>
+        </div>
+        <ol class="steps" id="steps">
+          <li class="done">
+            <span class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <span class="t">Klient wgrywa dokumenty<small>faktury, umowy, zestawienia</small></span>
+            <span class="st">✓ komplet</span>
+          </li>
+          <li class="done">
+            <span class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
+            <span class="t">Odczyt i sprawdzenie danych<small>także ze skanów; rozbieżności są zgłaszane</small></span>
+            <span class="st">✓ zgodne</span>
+          </li>
+          <li class="done">
+            <span class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+            <span class="t">Obliczenia i dokumenty<small>rozliczenie, pismo, raport</small></span>
+            <span class="st">✓ gotowe</span>
+          </li>
+          <li class="done human">
+            <span class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span>
+            <span class="t">Szkic maila do klienta<small>pracownik sprawdza i wysyła</small></span>
+            <span class="st">✓ czeka na akceptację</span>
+          </li>
+        </ol>
+        <div class="flow-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Automat przygotowuje, człowiek zatwierdza. Nic nie wychodzi do klienta bez akceptacji.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="co">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="eyebrow">Co automatyzuję</span>
+        <h2>Z jakimi problemami przychodzą firmy</h2>
+        <p class="lead">Nie zaczynam od narzędzia. Zaczynam od tego, co zabiera Twojemu zespołowi czas, a narzędzie dobieram do problemu.</p>
+      </div>
+      <div class="cards">
+        <article class="card rise">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/><path d="m8 10 2 2 4-4"/></svg></span>
+          <h3>Dokumenty od klientów</h3>
+          <p>Formularz krok po kroku zamiast maili z załącznikami. Automat sprawdza, czy komplet przyszedł, i czyta dane także ze skanów.</p>
+        </article>
+        <article class="card rise">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>
+          <h3>Przepisywanie między systemami</h3>
+          <p>Te same liczby wpisywane ręcznie z jednego programu do drugiego, np. z księgowości do portalu urzędowego. To robi się samo.</p>
+        </article>
+        <article class="card rise">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h1M14 11h1M9 15h1M14 15h1"/></svg></span>
+          <h3>Obliczenia i pisma według reguł</h3>
+          <p>Wnioski, zestawienia i korekty liczone zawsze tak samo, według ustalonych zasad, z każdą rozbieżnością zgłoszoną do sprawdzenia.</p>
+        </article>
+        <article class="card rise">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <h3>Poczta i odpowiedzi</h3>
+          <p>Gotowe szkice odpowiedzi z właściwymi danymi i załącznikami. Pracownik tylko czyta i klika „wyślij”.</p>
+        </article>
+        <article class="card rise">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>Raporty cykliczne</h3>
+          <p>Miesięczne zestawienia i deklaracje, które co miesiąc wyglądają tak samo, a co miesiąc zajmują pół dnia.</p>
+        </article>
+        <article class="card rise">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Testy oprogramowania</h3>
+          <p>Automatyczne testy aplikacji webowych i mobilnych, żeby każde wydanie było sprawdzone, zanim zobaczą je klienci.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="jak">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="eyebrow">Jak pracuję</span>
+        <h2>Małymi krokami. Po każdym decydujesz, czy idziemy dalej.</h2>
+      </div>
+      <ol class="process">
+        <li class="rise">
+          <h3>Rozmowa</h3>
+          <p>Opowiadasz, który proces zabiera najwięcej czasu i gdzie pojawiają się błędy.</p>
+          <span class="tag">bezpłatnie</span>
+        </li>
+        <li class="rise">
+          <h3>Diagnoza</h3>
+          <p>Rozpisuję proces krok po kroku. Pokazuję, co warto zautomatyzować, a czego nie, i proponuję zakres prototypu.</p>
+          <span class="tag">bezpłatnie</span>
+        </li>
+        <li class="rise">
+          <h3>Prototyp</h3>
+          <p>Działająca wersja na Twoich prawdziwych przykładach. Sprawdzasz ją u siebie i zgłaszasz uwagi.</p>
+          <span class="tag paid">wycena indywidualna</span>
+        </li>
+        <li class="rise">
+          <h3>Wdrożenie</h3>
+          <p>Wprowadzam uwagi, testuję na kolejnych przypadkach i uruchamiam rozwiązanie w Twojej firmie.</p>
+          <span class="tag paid">wycena indywidualna</span>
+        </li>
+        <li class="rise">
+          <h3>Opieka po wdrożeniu</h3>
+          <p>Pilnuję, żeby automat działał dalej: reaguję na błędy i dostosowuję go, gdy zmienią się programy lub przepisy.</p>
+          <span class="tag paid">wycena indywidualna</span>
+        </li>
+      </ol>
+      <div class="process-note rise">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+        <span>Płacisz dopiero za prototyp, czyli wtedy, gdy wiesz już dokładnie, co dostaniesz.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="przyklady">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="eyebrow">Przykłady</span>
+        <h2>Jak to wygląda przed i po</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Przykłady wdrożeń">
+        <button class="tab" role="tab" id="t1" aria-controls="c1" aria-selected="true">Obieg dokumentów</button>
+        <button class="tab" role="tab" id="t2" aria-controls="c2" aria-selected="false">Formularze urzędowe</button>
+        <button class="tab" role="tab" id="t3" aria-controls="c3" aria-selected="false">Testy przed wydaniem</button>
+      </div>
+
+      <div class="case" id="c1" role="tabpanel" aria-labelledby="t1">
+        <p class="case-ctx"><b>Firma usługowa, która pracuje na dokumentach od klientów.</b> Faktury, umowy czy zestawienia trzeba zebrać, sprawdzić i na ich podstawie przygotować odpowiedź, pismo albo rozliczenie.</p>
+        <div class="side before">
+          <h4>Przed</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Dokumenty przychodzą mailem, w częściach, często niekompletne</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Pracownik przepisuje dane z dokumentów do arkusza</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Pisma i zestawienia przygotowywane ręcznie</li>
+          </ul>
+          <p class="metric"><label for="caseHours">Czas jednej sprawy:</label> <input class="num-in" id="caseHours" data-out="afterTime" type="number" min="0" max="999" step="0.5" value="8" inputmode="decimal"> h</p>
+        </div>
+        <div class="mid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side after">
+          <h4>Po</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Klient wypełnia formularz krok po kroku i wgrywa pliki</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>System czyta skany, liczy i zgłasza każdą rozbieżność</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Gotowe dokumenty i szkic maila czekają na akceptację pracownika</li>
+          </ul>
+          <p class="metric">Czas pracownika: <b class="calc" id="afterTime" aria-live="polite">60 min</b> na sprawdzenie</p>
+        </div>
+      </div>
+
+      <div class="case" id="c2" role="tabpanel" aria-labelledby="t2" hidden>
+        <p class="case-ctx"><b>Cykliczne deklaracje i formularze.</b> Dane są już w programie, z którego korzysta firma, ale co miesiąc trzeba je przepisać pole po polu do portalu urzędowego.</p>
+        <div class="side before">
+          <h4>Przed</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Dwa okna obok siebie i ręczne przepisywanie kwot</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Łatwo o literówkę w kwocie albo w numerze</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Na koniec ręczne oznaczenie w programie, że wysłane</li>
+          </ul>
+          <p class="metric"><label for="formHours">Co miesiąc:</label> <input class="num-in" id="formHours" data-out="formAfter" type="number" min="0" max="999" step="0.5" value="2" inputmode="decimal"> h</p>
+        </div>
+        <div class="mid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side after">
+          <h4>Po</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Automat odczytuje dane z programu i wypełnia formularz</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Ty sprawdzasz i sam zatwierdzasz wysyłkę</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Status w programie aktualizuje się sam</li>
+          </ul>
+          <p class="metric">Co miesiąc: <b class="calc" id="formAfter" aria-live="polite">15 min</b>, głównie na sprawdzenie</p>
+        </div>
+      </div>
+
+      <div class="case" id="c3" role="tabpanel" aria-labelledby="t3" hidden>
+        <p class="case-ctx"><b>Testy regresji przed wydaniem aplikacji.</b> Z mojej pracy dla dużych firm motoryzacyjnych, energetycznych, płatniczych i handlowych: każde wydanie trzeba sprawdzić, zanim trafi do klientów.</p>
+        <div class="side before">
+          <h4>Przed</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Zespół ręcznie przeklikuje te same scenariusze przed każdym wydaniem</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Błędy wychodzą po wdrożeniu, u klientów</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>Wydania są rzadkie, bo testowanie trwa</li>
+          </ul>
+          <p class="metric"><label for="regDays">Regresja:</label> <input class="num-in" id="regDays" data-out="regAfter" data-rate="120" type="number" min="0" max="999" step="0.5" value="1" inputmode="decimal"> dni</p>
+        </div>
+        <div class="mid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side after">
+          <h4>Po</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Testy uruchamiają się same po każdej zmianie w kodzie</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Zespół dostaje raport z dokładnym miejscem błędu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Ręcznie testuje się tylko to, co nowe</li>
+          </ul>
+          <p class="metric">Regresja: <b class="calc" id="regAfter" aria-live="polite">2 h</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-mnie">
+    <div class="wrap about">
+      <div class="rise">
+        <span class="eyebrow">O mnie</span>
+        <p class="quote" style="margin-top:16px">11 lat budowania automatów, które <em>muszą działać.</em></p>
+      </div>
+      <div class="about-copy rise">
+        <p>Nazywam się <b>Aleksander Duda</b>. Od 2015 roku buduję testy automatyczne dla firm z branży motoryzacyjnej, energetycznej, płatniczej i handlowej, m.in. BMW, EnBW, Nexi i Costco. To praca, w której automat nie może się mylić, bo od jego wyniku zależy, czy aplikacja trafi do milionów użytkowników.</p>
+        <p>To samo podejście przenoszę na procesy w firmach. Każdy automat sprawdzam na prawdziwych przypadkach, także nietypowych, a ważne decyzje zostawiam człowiekowi.</p>
+        <ul class="facts">
+          <li><span>doświadczenie</span><span>11+ lat w automatyzacji</span></li>
+          <li><span>podejście</span><span>najpierw problem, potem narzędzie</span></li>
+          <li><span>zasada</span><span>automat przygotowuje, człowiek zatwierdza</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="eyebrow">FAQ</span>
+        <h2>Najczęstsze pytania</h2>
+      </div>
+      <div class="faq">
+        <details class="rise">
+          <summary>Czy muszę zmieniać programy, których używam?</summary>
+          <p>Zwykle nie. Automat pracuje na programach, które już masz, i przejmuje to, co do tej pory robiło się w nich ręcznie.</p>
+        </details>
+        <details class="rise">
+          <summary>Ile to kosztuje?</summary>
+          <p>Rozmowa i diagnoza są bezpłatne. Prototyp i wdrożenie wyceniam indywidualnie, po diagnozie, gdy obaj wiemy, co dokładnie ma powstać.</p>
+        </details>
+        <details class="rise">
+          <summary>Co, jeśli automat się pomyli?</summary>
+          <p>Dlatego każdy automat testuję na prawdziwych przypadkach, a rozbieżności są zgłaszane, zamiast przechodzić dalej po cichu. Kroki, które wychodzą na zewnątrz, jak mail do klienta czy wysyłka deklaracji, zatwierdza człowiek.</p>
+        </details>
+        <details class="rise">
+          <summary>Co z bezpieczeństwem danych?</summary>
+          <p>Dostęp do danych dostaję tylko w zakresie potrzebnym do zadania, a zasady ustalamy przed startem.</p>
+        </details>
+        <details class="rise">
+          <summary>Czy mój proces nadaje się do automatyzacji?</summary>
+          <p>Jeśli coś robicie regularnie, według podobnych kroków, i polega na przepisywaniu, sprawdzaniu albo liczeniu, prawie na pewno tak. Jeśli nie, powiem to wprost podczas diagnozy.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="kontakt">
+    <div class="wrap">
+      <div class="contact rise">
+        <div>
+          <h2>Opowiedz mi o procesie, który zabiera Ci najwięcej czasu.</h2>
+          <p>30 minut rozmowy online. Bez zobowiązań i bez prezentacji sprzedażowej. Po rozmowie wiesz, czy i jak da się to zautomatyzować.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://app.zencal.io/o/qa/aleksanderduda/konsultacja-wstepna" target="_blank" rel="noopener">Umów bezpłatną rozmowę <span class="arr" aria-hidden="true">→</span></a>
+          <span class="small-note">albo napisz na adres poniżej, a odezwę się do Ciebie:</span>
+          <div class="mail"><span id="mailAddr">aleksanderduda1@gmail.com</span><button class="copy" id="copyMail" type="button">kopiuj</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ProAutomatio · Aleksander Duda</span>
+    <a href="https://aleksanderduda.eu" target="_blank" rel="noopener">aleksanderduda.eu</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // obramowanie nagłówka po przewinięciu
+  var top=document.getElementById('top');
+  addEventListener('scroll',function(){top.classList.toggle('scrolled',scrollY>8)},{passive:true});
+
+  // zakładki przykładów
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on});
+  })});
+
+  // czas „po” liczony z pola „przed”; data-rate = minut „po” na jednostkę „przed” (domyślnie 7,5 min na godzinę, czyli 8 h → 60 min)
+  function fmt(min){min=Math.round(min);if(min<60)return min+' min';var h=Math.floor(min/60),m=min%60;return h+' h'+(m?' '+m+' min':'')}
+  [].forEach.call(document.querySelectorAll('input[data-out]'),function(inp){
+    var out=document.getElementById(inp.getAttribute('data-out')),rate=parseFloat(inp.getAttribute('data-rate'))||7.5;
+    function recalc(){var v=parseFloat(String(inp.value).replace(',','.'));out.textContent=isFinite(v)&&v>=0?fmt(v*rate):'–'}
+    inp.addEventListener('input',recalc);recalc();
+  });
+
+  // kopiowanie maila
+  var btn=document.getElementById('copyMail'),addr=document.getElementById('mailAddr');
+  btn.addEventListener('click',function(){
+    var done=function(){btn.textContent='skopiowano';setTimeout(function(){btn.textContent='kopiuj'},1800)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(addr);var s=getSelection();s.removeAllRanges();s.addRange(r)};
+    try{navigator.clipboard.writeText(addr.textContent).then(done,sel)}catch(e){sel()}
+  });
+
+  // animacja procesu w hero: kroki zapalają się po kolei (bez JS wszystkie są gotowe)
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var steps=[].slice.call(document.querySelectorAll('#steps li'));
+  var labels=steps.map(function(li){return li.querySelector('.st').textContent});
+  var busy=['wgrywanie…','sprawdzam…','liczę…','przygotowuję…'];
+  var i=0;
+  function tick(){
+    steps.forEach(function(li,k){
+      li.classList.toggle('done',k<i);
+      li.classList.toggle('active',k===i);
+      li.querySelector('.st').textContent=k<i?labels[k]:(k===i?busy[k]:'');
+    });
+    i++;
+    setTimeout(tick,i>steps.length?3200:1300);
+    if(i>steps.length)i=0;
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
