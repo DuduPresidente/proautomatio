@@ -131,7 +131,7 @@ nav.links a:hover{color:var(--ink)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 .flow-foot{margin-top:10px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
 .flow-foot svg{flex:none;width:16px;height:16px;margin-top:3px;stroke:var(--accent)}
-@media (max-width:420px){.steps li{grid-template-columns:36px 1fr}.st{grid-column:2}}
+@media (max-width:420px){.steps li{grid-template-columns:36px 1fr}.st{grid-column:2;min-height:1.4em;line-height:1.4em}}
 
 /* sekcje */
 section.block{padding-block:88px}
@@ -589,6 +589,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   var steps=[].slice.call(document.querySelectorAll('#steps li'));
   var labels=steps.map(function(li){return li.querySelector('.st').textContent});
   var busy=['wgrywanie…','sprawdzam…','liczę…','przygotowuję…'];
+  // stała wysokość karty: status zajmuje tyle miejsca, ile jego najdłuższa wersja (szerokość liczona po wczytaniu fontów)
+  function reserve(){
+    var wide=!matchMedia('(max-width:420px)').matches;
+    steps.forEach(function(li,k){
+      var st=li.querySelector('.st'),cur=st.textContent,w=0;
+      st.style.minWidth='';
+      if(wide){[labels[k],busy[k]].forEach(function(txt){st.textContent=txt;w=Math.max(w,st.scrollWidth)});st.style.minWidth=w+'px'}
+      st.textContent=cur;
+    });
+  }
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(reserve);
+  addEventListener('resize',reserve);
   var i=0;
   function tick(){
     steps.forEach(function(li,k){
