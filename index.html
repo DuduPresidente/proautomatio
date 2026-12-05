@@ -233,6 +233,9 @@ section.block + section.block{border-top:1px solid var(--line)}
 .mail{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 .95rem var(--f-mono);color:var(--paper)}
 .copy{font:500 .78rem var(--f-mono);padding:6px 11px;border-radius:999px;background:transparent;color:var(--paper);border:1px solid color-mix(in srgb,var(--paper) 35%,transparent);cursor:pointer}
 .copy:hover{border-color:var(--paper)}
+.ig-contact{display:inline-flex;align-items:center;gap:9px;font:500 .95rem var(--f-mono);color:var(--paper);text-decoration:none;opacity:.9}
+.ig-contact:hover{opacity:1;text-decoration:underline}
+.ig-contact svg{width:20px;height:20px;flex:none}
 .small-note{font-size:.84rem;color:color-mix(in srgb,var(--paper) 60%,var(--ink))}
 @media (max-width:800px){.contact{grid-template-columns:1fr;padding-block:40px}}
 
@@ -546,6 +549,7 @@ footer .ig svg{width:18px;height:18px;flex:none}
           <a class="btn btn-primary" href="https://app.zencal.io/o/qa/aleksanderduda/konsultacja-wstepna" target="_blank" rel="noopener">Umów bezpłatną rozmowę <span class="arr" aria-hidden="true">→</span></a>
           <span class="small-note">albo napisz na adres poniżej, a odezwę się do Ciebie:</span>
           <div class="mail"><span id="mailAddr">aleksander@proautomatio.pl</span><button class="copy" id="copyMail" type="button">kopiuj</button></div>
+          <a class="ig-contact" href="https://www.instagram.com/proautomatio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Obserwuj na Instagramie: @proautomatio</span></a>
         </div>
       </div>
     </div>
